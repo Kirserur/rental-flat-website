@@ -1,0 +1,1313 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oasis Del Bosque | Luxury One Bed Flat</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+  background:
+    linear-gradient(rgba(10, 24, 28, 0.36), rgba(10, 24, 28, 0.5)),
+    url("images/background.jpg");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  color: #222;
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 980px;
+  margin: 40px auto;
+  background: rgba(255,255,255,0.9);
+  padding: 32px;
+  border-radius: 24px;
+  box-shadow: 0 22px 55px rgba(2,17,15,0.28);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255,255,255,0.72);
+}
+
+.language-switcher {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.language-switcher button {
+  cursor: pointer;
+  padding: 7px 11px;
+  border: 1px solid rgba(33,106,92,0.25);
+  border-radius: 999px;
+  background: rgba(255,255,255,0.72);
+  color: #1f5b50;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.language-switcher button:hover {
+  transform: translateY(-1px);
+}
+
+.language-switcher button.active {
+  background: #2f8d7b;
+  color: #fff;
+  border-color: #2f8d7b;
+}
+
+h1 {
+  text-align: center;
+  font-size: 38px;
+  margin-bottom: 10px;
+}
+
+.title-panel {
+  margin-bottom: 26px;
+  padding: 42px 20px;
+  border-radius: 18px;
+  background:
+    linear-gradient(rgba(10, 24, 28, 0.34), rgba(10, 24, 28, 0.48)),
+    url("images/outdoors/jpg32.JPG");
+  background-size: cover;
+  background-position: center;
+  color: #fff;
+  box-shadow: 0 14px 35px rgba(33,106,92,0.12);
+}
+
+.title-panel h1 {
+  text-shadow: 0 2px 12px rgba(0,0,0,0.28);
+}
+
+.subtitle {
+  text-align: center;
+  color: rgba(255,255,255,0.9);
+  margin-bottom: 0;
+  font-size: 18px;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.26);
+}
+
+/* SLIDESHOW */
+.slideshow {
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+  background:
+    linear-gradient(rgba(247,251,247,0.28), rgba(247,251,247,0.28)),
+    url("images/background.jpg");
+  background-size: cover;
+  background-position: center;
+  border: 1px solid rgba(126,181,153,0.22);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.5);
+}
+
+.slide {
+  display: none;
+  width: 100%;
+  height: 60vw;
+  max-height: 540px;
+  min-height: 320px;
+  object-fit: cover;
+  border-radius: 18px;
+  opacity: 0;
+  transform: scale(1.03);
+  transition: opacity 0.85s ease, transform 0.85s ease;
+  box-shadow: 0 14px 35px rgba(33,106,92,0.08);
+}
+
+.slide.active {
+  display: block;
+  opacity: 1;
+  transform: scale(1);
+}
+
+#outdoorsSlideshow {
+  aspect-ratio: 7 / 4;
+  background: #eaf8fb;
+}
+
+#outdoorsSlideshow .slide {
+  height: 100%;
+  max-height: none;
+  min-height: 0;
+  object-fit: cover;
+}
+
+.gallery-section {
+  margin-top: 24px;
+}
+
+/* INFO */
+.info {
+  padding: 28px 10px 18px;
+  text-align: center;
+}
+
+.info p:first-child {
+  font-size: 22px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.info p:last-child {
+  color: #666;
+  font-size: 17px;
+}
+
+/* BUTTONS */
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 220px;
+  padding: 16px 26px;
+  text-decoration: none;
+  color: #fff;
+  font-size: 17px;
+  font-weight: 700;
+  border-radius: 999px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+  box-shadow: 0 14px 35px rgba(33,106,92,0.16);
+  border: 1px solid rgba(255,255,255,0.35);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 40px rgba(33,106,92,0.2);
+}
+
+.btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 10px;
+}
+
+.btn-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.airbnb {
+  background: linear-gradient(135deg, #4cc4ab, #2f8d7b);
+}
+
+.booking {
+  background: linear-gradient(135deg, #70c9a8, #2b7f6e);
+}
+
+.whatsapp {
+  background: linear-gradient(135deg, #25d366, #128c7e);
+}
+
+.email {
+  background: linear-gradient(135deg, #4c7ad5, #2c5aa5);
+  min-width: 180px;
+  padding: 14px 22px;
+  font-size: 16px;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  body {
+    background-attachment: scroll;
+  }
+
+  .container {
+    margin: 16px;
+    padding: 22px;
+    border-radius: 18px;
+  }
+
+  .language-switcher {
+    justify-content: center;
+  }
+
+  h1 {
+    font-size: 28px;
+  }
+
+  .buttons {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .btn {
+    font-size: 18px;
+    width: 100%;
+    padding: 14px 20px;
+    margin-bottom: 12px;
+  }
+
+  .btn:last-child {
+    margin-bottom: 0;
+  }
+
+  .btn-icon svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .slide {
+    min-height: 260px;
+  }
+
+  #outdoorsSlideshow .slide {
+    min-height: 0;
+  }
+}
+.map-container {
+  margin-top: 15px;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+}
+
+.map-container iframe {
+  width: 100%;
+  height: 420px;
+  border: 0;
+}
+
+.booking-request {
+  margin-top: 30px;
+  padding: 28px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgba(232,247,241,0.9), rgba(248,252,249,0.96));
+  border: 1px solid rgba(47,141,123,0.2);
+}
+
+.booking-request h2,
+.booking-request > p {
+  text-align: center;
+}
+
+.booking-request > p {
+  margin: 6px auto 22px;
+  color: #52625e;
+  max-width: 630px;
+}
+
+.booking-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.booking-form label {
+  display: grid;
+  gap: 6px;
+  color: #254d44;
+  font-weight: 700;
+}
+
+.booking-form input,
+.booking-form textarea {
+  width: 100%;
+  padding: 12px 13px;
+  border: 1px solid rgba(47,141,123,0.3);
+  border-radius: 10px;
+  background: rgba(255,255,255,0.88);
+  color: #222;
+  font: inherit;
+}
+
+.booking-form textarea {
+  min-height: 104px;
+  resize: vertical;
+}
+
+.booking-form .full-width {
+  grid-column: 1 / -1;
+}
+
+.booking-form button {
+  justify-self: center;
+  cursor: pointer;
+  padding: 14px 28px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #4cc4ab, #2f8d7b);
+  color: #fff;
+  font: inherit;
+  font-size: 17px;
+  font-weight: 700;
+  box-shadow: 0 12px 25px rgba(33,106,92,0.18);
+}
+
+/* Refreshed stay page and guest reviews */
+.container {
+  max-width: 1120px;
+  margin: 28px auto;
+  padding: 30px;
+  background: rgba(250, 250, 246, 0.96);
+  border-radius: 26px;
+}
+
+.title-panel {
+  min-height: 250px;
+  display: grid;
+  align-content: center;
+  margin-bottom: 30px;
+  background-position: center 54%;
+}
+
+.title-panel h1 {
+  font-size: clamp(36px, 5vw, 58px);
+  letter-spacing: -1.5px;
+}
+
+.section-title {
+  margin: 0 0 14px;
+  color: #173f36;
+  font-size: clamp(24px, 3vw, 32px);
+  letter-spacing: -0.5px;
+}
+
+.gallery-section { margin-top: 32px; }
+
+.info {
+  margin: 24px 0 10px;
+  padding: 30px 18px;
+  border-radius: 18px;
+  background: #eaf2ed;
+}
+
+.info p:first-child { color: #173f36; font-size: 24px; }
+.info p:last-child { color: #526b62; }
+
+.testimonials {
+  margin: 28px 0;
+  padding: 28px;
+  border-radius: 20px;
+  background: #f0f5f0;
+  border: 1px solid #dce8de;
+}
+
+.reviews-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 20px;
+}
+
+.reviews-heading h2 { color: #173f36; font-size: 28px; }
+
+.platform-scores { display: flex; flex-wrap: wrap; gap: 10px; }
+.airbnb-score { background: #e94e65; }
+.platform-reviews-title {
+  margin: 26px 0 14px;
+  color: #173f36;
+  font-size: 22px;
+}
+.airbnb-review .review-score { color: #e94e65; letter-spacing: 1px; }
+
+.platform-score {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: #003b95;
+  color: #fff;
+}
+
+.platform-score strong {
+  font-size: 27px;
+  line-height: 1;
+}
+
+.platform-score span { font-size: 13px; line-height: 1.3; }
+
+.score-summary { margin: -4px 0 18px; color: #56675f; font-size: 14px; }
+.score-categories {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.category-score {
+  padding: 13px 15px;
+  border: 1px solid #e2e9e2;
+  border-radius: 13px;
+  background: #fff;
+  color: #35564b;
+  font-size: 14px;
+}
+.category-score strong { float: right; color: #245f50; font-size: 18px; }
+.category-score span { display: block; margin-top: 5px; color: #87928c; font-size: 11px; }
+
+.review-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.review-card {
+  padding: 22px;
+  border: 1px solid #e2e9e2;
+  border-radius: 16px;
+  background: #fff;
+}
+
+.review-card h3 { color: #183e35; font-size: 20px; }
+.review-meta { margin: 5px 0 14px; color: #6b7973; font-size: 13px; }
+.review-score { color: #245f50; font-weight: 700; }
+.review-card blockquote { margin: 12px 0; color: #293a34; font-size: 16px; }
+.host-response {
+  margin-top: 16px;
+  padding: 14px;
+  border-radius: 12px;
+  background: #f3f7f3;
+  color: #52625b;
+  font-size: 14px;
+}
+.host-response strong { display: block; margin-bottom: 4px; color: #245f50; }
+
+@media (max-width: 768px) {
+  .container { margin: 12px; padding: 18px; }
+  .title-panel { min-height: 210px; padding: 30px 16px; }
+  .reviews-heading { align-items: flex-start; flex-direction: column; }
+  .review-grid, .score-categories { grid-template-columns: 1fr; }
+  .testimonials { padding: 20px 16px; }
+}
+
+.form-status {
+  min-height: 1.5em;
+  text-align: center;
+  color: #b23b32;
+  font-weight: 700;
+}
+
+@media (max-width: 600px) {
+  .booking-request {
+    padding: 22px 16px;
+  }
+
+  .booking-form {
+    grid-template-columns: 1fr;
+  }
+
+  .booking-form .full-width {
+    grid-column: auto;
+  }
+}
+
+/* Contemporary editorial layout */
+body {
+  background: #f3f3ed;
+  color: #20332d;
+  font-family: Inter, "Avenir Next", Avenir, "Segoe UI", sans-serif;
+  line-height: 1.65;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 20px 32px 64px;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.language-switcher { order: 0; margin: 0 0 14px; }
+.title-panel { order: 1; }
+.indoor-gallery { order: 2; }
+.info { order: 3; }
+.amenities { order: 4; }
+.testimonials { order: 5; }
+.outdoor-gallery { order: 6; }
+.booking-request { order: 7; }
+.buttons { order: 8; }
+.location-title { order: 9; }
+.map-container { order: 10; }
+
+.language-switcher button {
+  padding: 7px 13px;
+  border-color: #d7ded7;
+  background: #fff;
+  color: #33564a;
+  font-size: 13px;
+}
+.language-switcher button.active { background: #214d3e; border-color: #214d3e; }
+
+.title-panel {
+  position: relative;
+  min-height: 390px;
+  margin-bottom: 36px;
+  padding: 56px;
+  overflow: hidden;
+  border-radius: 28px;
+  background:
+    linear-gradient(90deg, rgba(13, 33, 27, .77) 0%, rgba(13, 33, 27, .33) 58%, rgba(13, 33, 27, .08) 100%),
+    url("images/outdoors/jpg32.JPG") center 54% / cover;
+  box-shadow: 0 20px 48px rgba(27, 46, 37, .14);
+}
+.title-panel h1 {
+  max-width: 700px;
+  margin-bottom: 10px;
+  color: #fff;
+  text-align: left;
+  font-size: clamp(42px, 7vw, 76px);
+  line-height: 1.02;
+  letter-spacing: -2.8px;
+}
+.subtitle {
+  max-width: 520px;
+  color: rgba(255,255,255,.9);
+  text-align: left;
+  font-size: 18px;
+  letter-spacing: .02em;
+}
+
+.section-title {
+  margin: 0 0 14px;
+  color: #203d31;
+  font-size: 29px;
+  letter-spacing: -.7px;
+}
+.gallery-section { margin: 0 0 36px; }
+.slideshow {
+  border: 0;
+  border-radius: 22px;
+  background: #e2e7df;
+  box-shadow: 0 14px 34px rgba(27, 46, 37, .1);
+}
+.slide { border-radius: 22px; }
+#indoorsSlideshow .slide { height: min(62vw, 620px); min-height: 360px; max-height: 620px; }
+#outdoorsSlideshow { aspect-ratio: 16 / 8.5; }
+.info {
+  margin: 0 0 36px;
+  padding: 28px 34px;
+  border-radius: 20px;
+  background: #e6ebe2;
+  text-align: left;
+}
+.info p:first-child { margin-bottom: 2px; color: #203d31; font-size: 24px; }
+.info p:last-child { color: #64746b; }
+.stay-times {
+  margin-top: 10px;
+  color: #53675d;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: .01em;
+}
+
+.amenities {
+  margin: 0 0 38px;
+  padding: 34px;
+  border: 1px solid #e1e5dc;
+  border-radius: 24px;
+  background: #fffefa;
+  box-shadow: 0 12px 30px rgba(27, 46, 37, .055);
+}
+.amenities-intro {
+  max-width: 680px;
+  margin: 0 0 24px;
+  color: #64746b;
+}
+.amenity-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.amenity-card {
+  padding: 21px 22px;
+  border: 1px solid #e7e8e0;
+  border-radius: 17px;
+  background: #fbfcf8;
+}
+.amenity-card h3 {
+  margin-bottom: 10px;
+  color: #203d31;
+  font-size: 18px;
+}
+.amenity-card ul { list-style: none; }
+.amenity-card li {
+  position: relative;
+  padding-left: 19px;
+  color: #52645a;
+  font-size: 14px;
+  line-height: 1.65;
+}
+.amenity-card li::before {
+  position: absolute;
+  left: 0;
+  color: #4c8067;
+  content: "✓";
+  font-weight: 700;
+}
+.amenities-note {
+  margin-top: 22px;
+  padding: 17px 20px;
+  border-left: 3px solid #78977e;
+  border-radius: 0 12px 12px 0;
+  background: #f1f4ed;
+  color: #52645a;
+  font-size: 14px;
+}
+
+.testimonials {
+  margin: 0 0 38px;
+  padding: 30px;
+  border: 1px solid #e1e5dc;
+  border-radius: 24px;
+  background: #fffefa;
+  box-shadow: 0 12px 30px rgba(27, 46, 37, .055);
+}
+.reviews-heading { align-items: center; }
+.reviews-heading h2 { color: #203d31; font-size: 31px; letter-spacing: -.7px; }
+.platform-score { border-radius: 14px; box-shadow: 0 6px 16px rgba(15, 49, 122, .15); }
+.platform-score strong { font-size: 30px; }
+.airbnb-score { background: #e94e65; box-shadow: 0 6px 16px rgba(233, 78, 101, .14); }
+.score-summary { margin: -5px 0 16px; }
+.score-categories { grid-template-columns: repeat(6, minmax(0,1fr)); gap: 9px; }
+.category-score { padding: 12px; border-radius: 13px; }
+.category-score strong { font-size: 17px; }
+.category-score span { float: none; }
+.category-score span:first-child { min-height: 38px; color: #35564b; font-size: 13px; }
+.review-grid { gap: 14px; }
+.review-card { border-color: #e7e8e0; border-radius: 17px; box-shadow: 0 5px 15px rgba(27, 46, 37, .035); }
+.review-card h3 { font-size: 19px; }
+.review-meta { color: #78837d; line-height: 1.6; }
+.review-score { color: #285944; }
+.host-response { background: #f4f5ef; }
+.platform-reviews-title { margin-top: 30px; color: #203d31; }
+
+.booking-request {
+  margin: 0 0 30px;
+  padding: 32px;
+  border: 1px solid #dce5dc;
+  border-radius: 22px;
+  background: #e8eee7;
+}
+.booking-request h2 { color: #203d31; font-size: 30px; letter-spacing: -.6px; }
+.booking-request > p { color: #627169; }
+.booking-form { gap: 14px; }
+.booking-form input, .booking-form textarea {
+  border-color: #d5ddd4;
+  border-radius: 12px;
+  background: #fffefa;
+}
+.booking-form button {
+  background: #214d3e;
+  box-shadow: 0 10px 22px rgba(33,77,62,.18);
+}
+
+.buttons { gap: 12px; margin: 0 0 36px; }
+.btn {
+  min-width: 190px;
+  padding: 13px 20px;
+  border-radius: 12px;
+  box-shadow: none;
+  font-size: 15px;
+}
+.btn:hover { box-shadow: 0 10px 22px rgba(33,77,62,.14); }
+.whatsapp, .airbnb, .booking { background: #214d3e; }
+.email { background: #556f84; }
+.map-container { margin: 0; border-radius: 22px; }
+.map-container iframe { height: 380px; }
+
+@media (max-width: 900px) {
+  .container { padding: 16px 20px 40px; }
+  .score-categories { grid-template-columns: repeat(3, minmax(0,1fr)); }
+}
+@media (max-width: 600px) {
+  .container { padding: 12px 14px 32px; }
+  .title-panel { min-height: 300px; padding: 30px 24px; border-radius: 22px; }
+  .title-panel h1 { font-size: clamp(38px, 11vw, 54px); letter-spacing: -1.8px; }
+  .section-title { font-size: 25px; }
+  #indoorsSlideshow .slide { height: 76vw; min-height: 280px; }
+  #outdoorsSlideshow { aspect-ratio: 4 / 3; }
+  .testimonials, .booking-request { padding: 22px 16px; border-radius: 19px; }
+  .amenities { padding: 24px 16px; border-radius: 19px; }
+  .amenity-grid { grid-template-columns: 1fr; }
+  .amenity-card { padding: 18px; }
+  .reviews-heading h2 { font-size: 27px; }
+  .platform-scores { width: 100%; }
+  .platform-score { flex: 1 1 145px; }
+  .score-categories { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .category-score span:first-child { min-height: 0; }
+  .btn { min-width: 0; }
+  .buttons { flex-direction: column; align-items: stretch; }
+  .buttons .btn { width: 100%; margin: 0; }
+  .map-container iframe { height: 300px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<nav class="language-switcher" aria-label="Language selector">
+  <button type="button" data-language="en" aria-pressed="false">English</button>
+  <button type="button" data-language="es" class="active" aria-pressed="true">Español</button>
+  <button type="button" data-language="ru" aria-pressed="false">Русский</button>
+</nav>
+
+<div class="title-panel">
+  <h1>Oasis Del Bosque</h1>
+  <p class="subtitle" data-i18n="subtitle">Kabo at Baia Kristal • Cartagena</p>
+</div>
+
+<div class="gallery-section indoor-gallery">
+  <h2 class="section-title" data-i18n="indoors">Indoors</h2>
+  <div class="slideshow" id="indoorsSlideshow">
+    <img class="slide" src="images/indoors/jpg1.JPG" alt="">
+    <img class="slide" src="images/indoors/jpg14.jpeg" alt="">
+    <img class="slide" src="images/indoors/jpg2.JPG" alt="">
+    <img class="slide" src="images/indoors/jpg3.JPG" alt="">
+    <img class="slide" src="images/indoors/jpg4.JPG" alt="">
+    <img class="slide" src="images/indoors/jpg5.JPG" alt="">
+    <img class="slide" src="images/indoors/jpg6.JPG" alt="">
+    <img class="slide" src="images/indoors/jpg7.JPG" alt="">
+    <img class="slide" src="images/indoors/jpg8.JPG" alt="">
+    <img class="slide" src="images/indoors/jpg9.JPG" alt="">
+    <img class="slide" src="images/indoors/jpg10.JPG" alt="">
+    <img class="slide" src="images/indoors/jpg12.JPG" alt="">
+    <img class="slide" src="images/indoors/jpg13.JPG" alt="">
+
+  </div>
+</div>
+
+<div class="info">
+<p data-i18n="apartment">Luxury One Bedroom Apartment</p>
+<p data-i18n="features">Crystal Lagoon • Stylish Interior • Relaxing Stay</p>
+<p class="stay-times" data-i18n="stayTimes">Check-in: 15:00 · Check-out: 11:00 am</p>
+</div>
+
+<section class="amenities" aria-labelledby="amenities-title">
+  <h2 class="section-title" id="amenities-title" data-i18n="amenitiesTitle">Apartment features &amp; services</h2>
+  <p class="amenities-intro" data-i18n="amenitiesIntro">Enjoy a comfortable and relaxing stay with facilities and amenities designed to make your visit as enjoyable as possible.</p>
+  <div class="amenity-grid">
+    <article class="amenity-card">
+      <h3 data-i18n="accommodationTitle">Accommodation &amp; comfort</h3>
+      <ul>
+        <li data-i18n="amenitySleeps">Sleeps up to 4 guests</li>
+        <li data-i18n="amenityBedroom">One bedroom with wardrobe and storage</li>
+        <li data-i18n="amenitySofa">Comfortable living room with sofa bed for 2 additional guests</li>
+        <li data-i18n="amenityClimate">Air conditioning and soundproof accommodation</li>
+        <li data-i18n="amenityBathroom">Private bathroom with fresh towels</li>
+        <li data-i18n="amenityTv">2 flat-screen TVs with cable channels</li>
+      </ul>
+    </article>
+    <article class="amenity-card">
+      <h3 data-i18n="kitchenTitle">Fully equipped kitchen</h3>
+      <ul>
+        <li data-i18n="amenityAppliances">Oven, microwave and refrigerator</li>
+        <li data-i18n="amenityDining">Dining table and kitchenware</li>
+        <li data-i18n="amenityWasher">Washing machine and tumble dryer</li>
+        <li data-i18n="amenityTea">Tea and coffee-making facilities</li>
+        <li data-i18n="amenityIron">Iron and ironing facilities</li>
+      </ul>
+    </article>
+    <article class="amenity-card">
+      <h3 data-i18n="outdoorTitle">Outdoor &amp; leisure facilities</h3>
+      <ul>
+        <li data-i18n="amenityPoolTerrace">Private pool / Crystal lagoon</li>
+        <li data-i18n="amenityBalcony">Balcony with garden view</li>
+        <li data-i18n="amenityFurniture">Outdoor furniture and sun umbrellas</li>
+        <li data-i18n="amenityWellness">Fitness facilities, sauna and hot tub</li>
+        <li data-i18n="amenityBeach">Beach and water sports facilities available nearby</li>
+      </ul>
+    </article>
+    <article class="amenity-card">
+      <h3 data-i18n="servicesTitle">Guest services &amp; convenience</h3>
+      <ul>
+        <li data-i18n="amenityWifi">Free Wi-Fi throughout the property</li>
+        <li data-i18n="amenityParking">Free nearby public parking</li>
+        <li data-i18n="amenityReception">24-hour reception</li>
+        <li data-i18n="amenityCheckin">Private check-in and check-out</li>
+        <li data-i18n="amenityFamily">Family-friendly accommodation</li>
+        <li data-i18n="amenityPets">Pets welcome on request (additional charges may apply)</li>
+      </ul>
+    </article>
+    <article class="amenity-card">
+      <h3 data-i18n="safetyTitle">Safety &amp; accessibility</h3>
+      <ul>
+        <li data-i18n="amenityGroundFloor">Ground-floor apartment</li>
+        <li data-i18n="amenityNonSmoking">Non-smoking accommodation</li>
+        <li data-i18n="amenityCctv">CCTV in communal areas</li>
+        <li data-i18n="amenityAlarms">Smoke alarms and key-card access</li>
+        <li data-i18n="amenitySecurity">24-hour security</li>
+      </ul>
+    </article>
+  </div>
+  <p class="amenities-note" data-i18n="amenitiesNote">Whether travelling as a couple, family or small group of friends, the apartment comfortably accommodates up to four guests, offering the convenience of a fully equipped home away from home.</p>
+</section>
+
+<section class="testimonials" aria-labelledby="reviews-title">
+  <div class="reviews-heading">
+    <h2 id="reviews-title" data-i18n="guestReviews">Guest reviews</h2>
+    <div class="platform-scores">
+      <div class="platform-score" aria-label="Booking.com score: 9.1, Superb">
+        <strong>9.1</strong>
+        <span>Booking.com<br><b data-i18n="superb">Superb</b><br><span data-i18n="nineReviews">9 reviews</span></span>
+      </div>
+      <div class="platform-score airbnb-score" aria-label="Airbnb average: 5 out of 5 stars from 2 reviews">
+        <strong>5.0</strong>
+        <span>Airbnb<br><b data-i18n="fiveStars">5 stars</b><br><span data-i18n="twoReviews">2 reviews</span></span>
+      </div>
+    </div>
+  </div>
+  <p class="score-summary" data-i18n="scoreSummary">Booking.com category averages out of 10 · We aim for 100% real reviews</p>
+  <div class="score-categories" aria-label="Booking.com category scores">
+    <div class="category-score"><span data-i18n="categoryStaff">Staff</span><strong>9.6</strong><span data-i18n="outOfTen">Average rating out of 10</span></div>
+    <div class="category-score"><span data-i18n="categoryFacilities">Facilities</span><strong>9.3</strong><span data-i18n="outOfTen">Average rating out of 10</span></div>
+    <div class="category-score"><span data-i18n="categoryCleanliness">Cleanliness</span><strong>9.3</strong><span data-i18n="outOfTen">Average rating out of 10</span></div>
+    <div class="category-score"><span data-i18n="categoryComfort">Comfort</span><strong>9.6</strong><span data-i18n="outOfTen">Average rating out of 10</span></div>
+    <div class="category-score"><span data-i18n="categoryValue">Value for money</span><strong>8.6</strong><span data-i18n="outOfTen">Average rating out of 10</span></div>
+    <div class="category-score"><span data-i18n="categoryLocation">Location</span><strong>8.0</strong><span data-i18n="outOfTen">Average rating out of 10</span></div>
+  </div>
+  <div class="review-grid">
+    <article class="review-card">
+      <h3>Laura <span aria-label="Colombia">🇨🇴</span></h3>
+      <p class="review-meta">Colombia · One-Bedroom Apartment · 1 night · August 2026 · Solo traveller<br>Reviewed: 20 August 2026</p>
+      <p class="review-score">Exceptional · 10/10</p>
+      <blockquote lang="es">“Todo, el apartamento está súper lindo y las instalaciones del hotel son muy lindas.”</blockquote>
+      <div class="host-response"><strong data-i18n="hostResponse">Property response</strong><span lang="es">Nos alegra muchísimo que hayas tenido una estadía de 10 y que sobretodo hayas disfrutado cada rincón de nuestras instalaciones. Esperamos que vuelvan !</span></div>
+    </article>
+    <article class="review-card">
+      <h3>Mendoza <span aria-label="Colombia">🇨🇴</span></h3>
+      <p class="review-meta">Colombia · One-Bedroom Apartment · 2 nights · August 2026 · Group<br>Reviewed: 18 August 2026</p>
+      <p class="review-score">“Experiencia 1000/10” · 10/10</p>
+      <blockquote lang="es">“El apartamento divino súper organizado y distribuido súper limpio.<br><br>Un poco lejos toca llevar cositas para comer por q no se consigue nada cerca.”</blockquote>
+      <div class="host-response"><strong data-i18n="hostResponse">Property response</strong><span lang="es">Es un condominio para desconectarse totalmente y disfrutar en pareja o familia, cerca tenemos una galería gastronómica llamada “ramblas” Con infinidades de opciones para el disfrute. Esperamos que vuelvan pronto.</span></div>
+    </article>
+    <article class="review-card">
+      <h3>Humberto <span aria-label="United States">🇺🇸</span></h3>
+      <p class="review-meta">United States · One-Bedroom Apartment · 3 nights · May 2026 · Couple<br>Reviewed: 21 May 2026</p>
+      <p class="review-score">Buen lugar familiar · 8/10</p>
+      <blockquote lang="es">“Un alojamiento muy agradable para estar en familia sin necesidad de visitar el centro. Una piscina enorme, limpia y con buen mantenimiento.<br><br>Retirado de la ciudad de 15 a 20 minutos. Teniendo coche ya no es problema.”</blockquote>
+      <div class="host-response"><strong data-i18n="hostResponse">Property response</strong><span lang="es">Muchísimas gracias por tu comentario, valoramos mucho las experiencias de cada huésped. El condominio siempre ha sido de desconexión total y, teniendo en cuenta la facilidad de transportarse, tendrán un poco del centro histórico y de las playas más tranquilas de la ciudad, que es Manzanillo.</span></div>
+    </article>
+    <article class="review-card">
+      <h3>Gulloso <span aria-label="Colombia">🇨🇴</span></h3>
+      <p class="review-meta">Colombia · One-Bedroom Apartment · 2 nights · April 2026 · Group<br>Reviewed: 8 April 2026</p>
+      <p class="review-score">Very good · 8/10</p>
+      <blockquote lang="es">“El lugar super bonito.”</blockquote>
+    </article>
+    <article class="review-card">
+      <h3>Manuel <span aria-label="Colombia">🇨🇴</span></h3>
+      <p class="review-meta">Colombia · One-Bedroom Apartment · 3 nights · October 2026 · Couple<br>Reviewed: 16 October 2026</p>
+      <p class="review-score">Superb · 9/10</p>
+      <blockquote data-i18n="noReviewComment">There are no comments available for this review.</blockquote>
+    </article>
+    <article class="review-card">
+      <h3>Nicolas <span aria-label="Colombia">🇨🇴</span></h3>
+      <p class="review-meta">Colombia · One-Bedroom Apartment · 2 nights · January 2026 · Couple<br>Reviewed: 12 January 2026</p>
+      <p class="review-score">Superb · 9/10</p>
+      <blockquote data-i18n="noReviewComment">There are no comments available for this review.</blockquote>
+    </article>
+    <article class="review-card">
+      <h3>Gustavo <span aria-label="Colombia">🇨🇴</span></h3>
+      <p class="review-meta">Colombia · One-Bedroom Apartment · 1 night · January 2026 · Group · Incomplete stay<br>Booked for January 2026 · Reviewed: 8 January 2026</p>
+      <p class="review-score">Exceptional · 10/10</p>
+      <blockquote data-i18n="noReviewComment">There are no comments available for this review.</blockquote>
+    </article>
+    <article class="review-card">
+      <h3>Márquez <span aria-label="Colombia">🇨🇴</span></h3>
+      <p class="review-meta">Colombia · One-Bedroom Apartment · 1 night · October 2025 · Group<br>Reviewed: 7 January 2026</p>
+      <p class="review-score">Superb · 9/10</p>
+      <blockquote data-i18n="noReviewComment">There are no comments available for this review.</blockquote>
+    </article>
+    <article class="review-card">
+      <h3>Alejandro <span aria-label="Colombia">🇨🇴</span></h3>
+      <p class="review-meta">Colombia · One-Bedroom Apartment · 2 nights · June 2025 · Couple</p>
+      <blockquote data-i18n="reviewDetailsPending">The rest of this review wasn’t included in the text provided.</blockquote>
+    </article>
+  </div>
+  <h3 class="platform-reviews-title" data-i18n="airbnbReviews">Airbnb reviews</h3>
+  <div class="review-grid">
+    <article class="review-card airbnb-review">
+      <h3>Sandy <span aria-label="Panama">🇵🇦</span></h3>
+      <p class="review-meta">Panama · July 2025 · Stayed one night</p>
+      <p class="review-score">★★★★★ · 5/5</p>
+      <blockquote>“Viviana is too empathetic, kind and answers all questions and concerns in a timely manner, the apartment is impeccable, no complaints🙂🙂🙂”</blockquote>
+    </article>
+    <article class="review-card airbnb-review">
+      <h3>Kissay <span aria-label="Colombia">🇨🇴</span></h3>
+      <p class="review-meta">Barranquilla, Colombia · July 2025 · Stayed with kids</p>
+      <p class="review-score">★★★★★ · 5/5</p>
+      <blockquote>“The apartment is very nice, comfortable, with everything you need. We loved it!”</blockquote>
+    </article>
+  </div>
+</section>
+
+<section class="booking-request" aria-labelledby="booking-request-title">
+  <h2 id="booking-request-title" data-i18n="requestTitle">Request your stay</h2>
+  <p data-i18n="requestDescription">Choose your dates and send a request. We will confirm availability and send a secure payment link.</p>
+
+  <form name="booking-request" method="POST" action="/?booking-request=success" data-netlify="true" netlify-honeypot="bot-field" class="booking-form" id="bookingForm">
+    <input type="hidden" name="form-name" value="booking-request">
+    <p hidden><label>Don’t fill this out: <input name="bot-field"></label></p>
+    <label>
+      <span data-i18n="checkIn">Check-in</span>
+      <input type="date" name="check-in" id="checkIn" required>
+    </label>
+    <label>
+      <span data-i18n="checkOut">Check-out</span>
+      <input type="date" name="check-out" id="checkOut" required>
+    </label>
+    <label>
+      <span data-i18n="guests">Guests</span>
+      <input type="number" name="guests" min="1" max="10" value="2" required>
+    </label>
+    <label>
+      <span data-i18n="name">Full name</span>
+      <input type="text" name="name" autocomplete="name" required>
+    </label>
+    <label>
+      <span data-i18n="emailAddress">Email address</span>
+      <input type="email" name="email" autocomplete="email" required>
+    </label>
+    <label>
+      <span data-i18n="phone">Phone / WhatsApp</span>
+      <input type="tel" name="phone" autocomplete="tel" required>
+    </label>
+    <label class="full-width">
+      <span data-i18n="message">Message (optional)</span>
+      <textarea name="message" data-i18n-placeholder="messagePlaceholder" placeholder="Tell us anything we should know about your stay."></textarea>
+    </label>
+    <p class="form-status full-width" id="formStatus" aria-live="polite"></p>
+    <button type="submit" class="full-width" data-i18n="sendRequest">Send booking request</button>
+  </form>
+</section>
+
+<div class="buttons">
+   <a class="btn whatsapp" href="https://wa.me/447449551191" target="_blank">
+    <span class="btn-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.472-.148-.672.15s-.771.967-.945 1.163c-.174.199-.347.223-.644.075-.297-.149-1.256-.463-2.39-1.475-.883-.787-1.48-1.757-1.653-2.054-.174-.297-.019-.458.13-.607.134-.133.297-.347.446-.521.149-.174.198-.298.297-.497.099-.198.05-.372-.025-.521-.075-.149-.672-1.617-.921-2.214-.242-.579-.487-.5-.672-.51l-.573-.01c-.199 0-.522.074-.795.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.214 3.074c.149.198 2.102 3.2 5.077 4.487.71.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.005-1.413.248-.695.248-1.29.174-1.414-.073-.124-.267-.198-.564-.347z" fill="currentColor"/>
+        <path d="M12.004 2.001C6.477 2.001 2 6.48 2 12.01c0 2.117.7 4.078 1.888 5.689L2 22l4.497-1.176A9.957 9.957 0 0 0 12.004 22c5.527 0 10.004-4.48 10.004-9.99 0-5.531-4.47-9.999-10.004-9.999zm0 18.183a8.176 8.176 0 0 1-4.108-1.114l-.293-.167-2.666.698.715-2.602-.19-.312A8.162 8.162 0 0 1 3.828 12.01c0-4.517 3.667-8.188 8.176-8.188 4.507 0 8.174 3.67 8.174 8.188 0 4.516-3.667 8.182-8.174 8.182z" fill="currentColor"/>
+      </svg>
+    </span>
+    <span data-i18n="whatsapp">Reserve on WhatsApp</span>
+  </a> 
+  <a class="btn airbnb" href="https://www.airbnb.co.uk/rooms/1450953839837995135" target="_blank">
+    <span class="btn-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 2.22c-4.36 0-7.9 3.52-7.9 7.86 0 2.95 1.05 5.5 2.66 7.28 1.36 1.47 3.03 2.75 4.86 3.95.42.26.96.26 1.38 0 1.83-1.2 3.5-2.48 4.86-3.95 1.61-1.78 2.66-4.33 2.66-7.28C19.9 5.74 16.36 2.22 12 2.22zm0 12.13c-2.44 0-4.42-1.98-4.42-4.42S9.56 5.5 12 5.5s4.42 1.98 4.42 4.42S14.44 14.35 12 14.35zm0-6.8a2.38 2.38 0 1 0 0 4.76 2.38 2.38 0 0 0 0-4.76z" fill="currentColor"/>
+      </svg>
+    </span>
+    <span data-i18n="airbnb">Reserve on Airbnb</span>
+  </a>
+
+  <a class="btn booking" href="https://www.booking.com/hotel/co/baiakristal-kabo-en-cartagena.en-gb.html" target="_blank">
+    <span class="btn-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M3 5.75C3 4.78 3.78 4 4.75 4h14.5C20.22 4 21 4.78 21 5.75v12.5c0 .97-.78 1.75-1.75 1.75H4.75A1.75 1.75 0 0 1 3 18.25V5.75zm2.5.5v10h11v-10h-11zm2 1.5h7v2h-7v-2zm0 3h7v2h-7v-2z" fill="currentColor"/>
+      </svg>
+    </span>
+    <span data-i18n="booking">Reserve on Booking.com</span>
+  </a>
+
+ 
+
+  <a class="btn email" href="mailto:baiakristaln1@gmail.com">
+    <span class="btn-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M4 5.25C4 4.56 4.56 4 5.25 4h13.5C19.44 4 20 4.56 20 5.25v13.5c0 .69-.56 1.25-1.25 1.25H5.25C4.56 20 4 19.44 4 18.75V5.25zm1.5.75v.81l6.44 4.55c.48.34 1.1.34 1.58 0L18.5 6.81V6h-13zM18.5 18V8.69l-5.96 4.21c-.28.2-.65.2-.93 0L5.5 8.69V18h13z" fill="currentColor"/>
+      </svg>
+    </span>
+    <span data-i18n="email">Email Us</span>
+  </a>
+</div>
+
+<div class="gallery-section outdoor-gallery">
+  <h2 class="section-title" data-i18n="outdoors">Outdoors</h2>
+  <div class="slideshow" id="outdoorsSlideshow">
+    <img class="slide" src="images/outdoors/jpg31.JPG" alt="">
+    <img class="slide" src="images/outdoors/jpg32.JPG" alt="">
+    <img class="slide" src="images/outdoors/jpg33.JPG" alt="">
+    <img class="slide" src="images/outdoors/jpg34.JPG" alt="">
+    <img class="slide" src="images/outdoors/jpg35.JPG" alt="">
+    <img class="slide" src="images/outdoors/jpg36.JPG" alt="">
+    <img class="slide" src="images/outdoors/jpg37.JPG" alt="">
+    <img class="slide" src="images/outdoors/jpg40.JPG" alt="">
+    <img class="slide" src="images/outdoors/jpg41.JPG" alt="">
+
+  </div>
+</div>
+
+<h2 class="section-title location-title" data-i18n="location">Location</h2>
+
+<div class="map-container">
+  <iframe
+    src="https://www.google.com/maps?q=Baia%20Kristal%20Cartagena&output=embed"
+    allowfullscreen=""
+    loading="lazy">
+  </iframe>
+</div>
+</div>
+
+<script>
+const slideIndexes = {
+  indoors: 1,
+  outdoors: 1
+};
+
+showSlides(slideIndexes.indoors, 'indoors');
+showSlides(slideIndexes.outdoors, 'outdoors');
+
+function plusSlides(n, group) {
+  slideIndexes[group] += n;
+  showSlides(slideIndexes[group], group);
+}
+
+function showSlides(n, group) {
+  const slideshow = document.getElementById(`${group}Slideshow`);
+  if (!slideshow) return;
+  const slides = slideshow.getElementsByClassName('slide');
+
+  if (n > slides.length) slideIndexes[group] = 1;
+  if (n < 1) slideIndexes[group] = slides.length;
+
+  for (let i = 0; i < slides.length; i++) {
+    slides[i].classList.remove('active');
+  }
+
+  slides[slideIndexes[group] - 1].classList.add('active');
+}
+
+setInterval(() => plusSlides(1, 'indoors'), 6000);
+setInterval(() => plusSlides(1, 'outdoors'), 6000);
+
+const translations = {
+  en: {
+    pageTitle: 'Oasis Del Bosque | Luxury One Bed Flat',
+    subtitle: 'Kabo at Baia Kristal • Cartagena',
+    indoors: 'Indoors',
+    guestReviews: 'Guest reviews',
+    superb: 'Superb',
+    hostResponse: 'Property response',
+    nineReviews: '9 reviews',
+    scoreSummary: 'We aim for 100% real reviews · Average guest rating out of 10',
+    categoryStaff: 'Staff',
+    categoryFacilities: 'Facilities',
+    categoryCleanliness: 'Cleanliness',
+    categoryComfort: 'Comfort',
+    categoryValue: 'Value for money',
+    categoryLocation: 'Location',
+    outOfTen: 'Average rating out of 10',
+    noReviewComment: 'There are no comments available for this review.',
+    reviewDetailsPending: 'The rest of this review wasn’t included in the text provided.',
+    fiveStars: '5 stars',
+    twoReviews: '2 reviews',
+    airbnbReviews: 'Airbnb reviews',
+    apartment: 'Luxury One Bedroom Apartment',
+    features: 'Crystal Lagoon • Stylish Interior • Relaxing Stay',
+    stayTimes: 'Check-in: 15:00 · Check-out: 11:00 am',
+    amenitiesTitle: 'Apartment features & services',
+    amenitiesIntro: 'Enjoy a comfortable and relaxing stay with facilities and amenities designed to make your visit as enjoyable as possible.',
+    accommodationTitle: 'Accommodation & comfort', amenitySleeps: 'Sleeps up to 4 guests', amenityBedroom: 'One bedroom with wardrobe and storage', amenitySofa: 'Comfortable living room with sofa bed for 2 additional guests', amenityClimate: 'Air conditioning and soundproof accommodation', amenityBathroom: 'Private bathroom with fresh towels', amenityTv: '2 flat-screen TVs with cable channels',
+    kitchenTitle: 'Fully equipped kitchen', amenityAppliances: 'Oven, microwave and refrigerator', amenityDining: 'Dining table and kitchenware', amenityWasher: 'Washing machine and tumble dryer', amenityTea: 'Tea and coffee-making facilities', amenityIron: 'Iron and ironing facilities',
+    outdoorTitle: 'Outdoor & leisure facilities', amenityPoolTerrace: 'Private pool / Crystal lagoon', amenityBalcony: 'Balcony with garden view', amenityFurniture: 'Outdoor furniture and sun umbrellas', amenityWellness: 'Fitness facilities, sauna and hot tub', amenityBeach: 'Beach and water sports facilities available nearby',
+    servicesTitle: 'Guest services & convenience', amenityWifi: 'Free Wi-Fi throughout the property', amenityParking: 'Free nearby public parking', amenityReception: 'Reception: 7:00 am–5:00 pm', amenityCheckin: 'Private check-in and check-out', amenityFamily: 'Family-friendly accommodation', amenityPets: 'Pets welcome on request (additional charges may apply)',
+    safetyTitle: 'Safety & accessibility', amenityGroundFloor: 'Ground-floor apartment', amenityNonSmoking: 'Non-smoking accommodation', amenityCctv: 'CCTV in communal areas', amenityAlarms: 'Smoke alarms and key-card access', amenitySecurity: '24-hour security',
+    amenitiesNote: 'Whether travelling as a couple, family or small group of friends, the apartment comfortably accommodates up to four guests, offering the convenience of a fully equipped home away from home.',
+    requestTitle: 'Request your stay',
+    requestDescription: 'Choose your dates and send a request. We will confirm availability and send a secure payment link.',
+    checkIn: 'Check-in',
+    checkOut: 'Check-out',
+    guests: 'Guests',
+    name: 'Full name',
+    emailAddress: 'Email address',
+    phone: 'Phone / WhatsApp',
+    message: 'Message (optional)',
+    messagePlaceholder: 'Tell us anything we should know about your stay.',
+    sendRequest: 'Send booking request',
+    dateError: 'Please choose a check-out date after your check-in date.',
+    requestSuccess: 'Thanks — your booking request has been sent. We will be in touch soon.',
+    whatsapp: 'Reserve on WhatsApp',
+    airbnb: 'Reserve on Airbnb',
+    booking: 'Reserve on Booking.com',
+    email: 'Email Us',
+    outdoors: 'Outdoors',
+    location: 'Location'
+  },
+  es: {
+    pageTitle: 'Oasis Del Bosque | Apartamento de lujo de un dormitorio',
+    subtitle: 'Kabo en Baia Kristal • Cartagena',
+    indoors: 'Interior',
+    guestReviews: 'Opiniones de huéspedes',
+    superb: 'Excepcional',
+    hostResponse: 'Respuesta del alojamiento',
+    nineReviews: '9 opiniones',
+    scoreSummary: 'Promedios de categorías de Booking.com sobre 10 · Nos esforzamos por ofrecer opiniones 100% reales',
+    categoryStaff: 'Personal',
+    categoryFacilities: 'Instalaciones',
+    categoryCleanliness: 'Limpieza',
+    categoryComfort: 'Comodidad',
+    categoryValue: 'Relación calidad-precio',
+    categoryLocation: 'Ubicación',
+    outOfTen: 'Valoración media sobre 10',
+    noReviewComment: 'No hay comentarios disponibles para esta opinión.',
+    reviewDetailsPending: 'El resto de esta opinión no estaba incluido en el texto proporcionado.',
+    fiveStars: '5 estrellas',
+    twoReviews: '2 opiniones',
+    airbnbReviews: 'Opiniones de Airbnb',
+    apartment: 'Apartamento de lujo de un dormitorio',
+    features: 'Laguna de cristal • Interior elegante • Estancia relajante',
+    stayTimes: 'Entrada: 15:00 · Salida: 11:00',
+    amenitiesTitle: 'Características y servicios del apartamento',
+    amenitiesIntro: 'Disfruta de una estancia cómoda y relajante con instalaciones y servicios pensados para que tu visita sea lo más agradable posible.',
+    accommodationTitle: 'Alojamiento y comodidad', amenitySleeps: 'Capacidad para hasta 4 huéspedes', amenityBedroom: 'Un dormitorio con armario y espacio de almacenamiento', amenitySofa: 'Cómoda sala de estar con sofá cama para 2 huéspedes adicionales', amenityClimate: 'Aire acondicionado y alojamiento insonorizado', amenityBathroom: 'Baño privado con toallas limpias', amenityTv: '2 televisores de pantalla plana con canales por cable',
+    kitchenTitle: 'Cocina totalmente equipada', amenityAppliances: 'Horno, microondas y nevera', amenityDining: 'Mesa de comedor y utensilios de cocina', amenityWasher: 'Lavadora y secadora', amenityTea: 'Servicio para preparar té y café', amenityIron: 'Plancha y utensilios de planchado',
+    outdoorTitle: 'Instalaciones al aire libre y ocio', amenityPoolTerrace: 'Piscina privada / laguna de cristal', amenityBalcony: 'Balcón con vistas al jardín', amenityFurniture: 'Muebles de exterior y sombrillas', amenityWellness: 'Gimnasio, sauna y bañera de hidromasaje', amenityBeach: 'Playa e instalaciones para deportes acuáticos en las cercanías',
+    servicesTitle: 'Servicios y comodidad para huéspedes', amenityWifi: 'Wi-Fi gratis en todo el alojamiento', amenityParking: 'Aparcamiento público gratuito en las inmediaciones', amenityReception: 'Recepción: de 7:00 a 17:00', amenityCheckin: 'Entrada y salida privadas', amenityFamily: 'Alojamiento ideal para familias', amenityPets: 'Se admiten mascotas bajo petición (pueden aplicarse cargos)',
+    safetyTitle: 'Seguridad y accesibilidad', amenityGroundFloor: 'Apartamento en planta baja', amenityNonSmoking: 'Alojamiento para no fumadores', amenityCctv: 'Cámaras de seguridad en las zonas comunes', amenityAlarms: 'Detectores de humo y acceso con tarjeta', amenitySecurity: 'Seguridad 24 horas',
+    amenitiesNote: 'Ya viajes en pareja, en familia o con un pequeño grupo de amigos, el apartamento aloja cómodamente hasta cuatro personas y ofrece la comodidad de un hogar totalmente equipado.',
+    requestTitle: 'Solicita tu estancia',
+    requestDescription: 'Elige tus fechas y envía una solicitud. Confirmaremos la disponibilidad y te enviaremos un enlace de pago seguro.',
+    checkIn: 'Entrada',
+    checkOut: 'Salida',
+    guests: 'Huéspedes',
+    name: 'Nombre completo',
+    emailAddress: 'Correo electrónico',
+    phone: 'Teléfono / WhatsApp',
+    message: 'Mensaje (opcional)',
+    messagePlaceholder: 'Cuéntanos cualquier detalle importante sobre tu estancia.',
+    sendRequest: 'Enviar solicitud de reserva',
+    dateError: 'Elige una fecha de salida posterior a la fecha de entrada.',
+    requestSuccess: 'Gracias — hemos recibido tu solicitud. Nos pondremos en contacto contigo pronto.',
+    whatsapp: 'Reservar por WhatsApp',
+    airbnb: 'Reservar en Airbnb',
+    booking: 'Reservar en Booking.com',
+    email: 'Escríbenos',
+    outdoors: 'Exteriores',
+    location: 'Ubicación'
+  },
+  ru: {
+    pageTitle: 'Oasis Del Bosque | Роскошные апартаменты с одной спальней',
+    subtitle: 'Kabo в Baia Kristal • Картахена',
+    indoors: 'Интерьер',
+    guestReviews: 'Отзывы гостей',
+    superb: 'Превосходно',
+    hostResponse: 'Ответ владельца',
+    nineReviews: '9 отзывов',
+    scoreSummary: 'Средние оценки Booking.com из 10 · Мы стремимся к 100% реальным отзывам',
+    categoryStaff: 'Персонал',
+    categoryFacilities: 'Удобства',
+    categoryCleanliness: 'Чистота',
+    categoryComfort: 'Комфорт',
+    categoryValue: 'Соотношение цены и качества',
+    categoryLocation: 'Расположение',
+    outOfTen: 'Средняя оценка из 10',
+    noReviewComment: 'К этому отзыву нет комментария.',
+    reviewDetailsPending: 'Остальная часть отзыва не была включена в предоставленный текст.',
+    fiveStars: '5 звёзд',
+    twoReviews: '2 отзыва',
+    airbnbReviews: 'Отзывы Airbnb',
+    apartment: 'Роскошные апартаменты с одной спальней',
+    features: 'Кристальная лагуна • Стильный интерьер • Спокойный отдых',
+    stayTimes: 'Заезд: 15:00 · Выезд: 11:00',
+    amenitiesTitle: 'Удобства и услуги апартаментов',
+    amenitiesIntro: 'Наслаждайтесь комфортным и спокойным отдыхом благодаря удобствам и услугам, созданным для приятного пребывания.',
+    accommodationTitle: 'Проживание и комфорт', amenitySleeps: 'Размещение до 4 гостей', amenityBedroom: 'Одна спальня со шкафом и местом для хранения', amenitySofa: 'Уютная гостиная с диваном-кроватью для ещё 2 гостей', amenityClimate: 'Кондиционер и звукоизоляция', amenityBathroom: 'Собственная ванная комната со свежими полотенцами', amenityTv: '2 телевизора с плоским экраном и кабельными каналами',
+    kitchenTitle: 'Полностью оборудованная кухня', amenityAppliances: 'Духовка, микроволновая печь и холодильник', amenityDining: 'Обеденный стол и кухонная посуда', amenityWasher: 'Стиральная машина и сушильная машина', amenityTea: 'Всё для приготовления чая и кофе', amenityIron: 'Утюг и принадлежности для глажки',
+    outdoorTitle: 'Отдых на свежем воздухе', amenityPoolTerrace: 'Частный бассейн / Кристальная лагуна', amenityBalcony: 'Балкон с видом на сад', amenityFurniture: 'Садовая мебель и зонты от солнца', amenityWellness: 'Фитнес-центр, сауна и гидромассажная ванна', amenityBeach: 'Пляж и водные развлечения поблизости',
+    servicesTitle: 'Услуги и удобства для гостей', amenityWifi: 'Бесплатный Wi-Fi на всей территории', amenityParking: 'Бесплатная общественная парковка поблизости', amenityReception: 'Стойка регистрации: с 7:00 до 17:00', amenityCheckin: 'Индивидуальная регистрация заезда и отъезда', amenityFamily: 'Подходит для семейного отдыха', amenityPets: 'Размещение с питомцами по запросу (может взиматься доплата)',
+    safetyTitle: 'Безопасность и доступность', amenityGroundFloor: 'Апартаменты на первом этаже', amenityNonSmoking: 'Для некурящих', amenityCctv: 'Видеонаблюдение в общих зонах', amenityAlarms: 'Датчики дыма и доступ по карте', amenitySecurity: 'Круглосуточная охрана',
+    amenitiesNote: 'Апартаменты комфортно вмещают до четырёх гостей — пары, семьи или небольшой компании друзей — и предлагают удобство полностью оборудованного дома вдали от дома.',
+    requestTitle: 'Запросить проживание',
+    requestDescription: 'Выберите даты и отправьте запрос. Мы подтвердим доступность и отправим безопасную ссылку для оплаты.',
+    checkIn: 'Заезд',
+    checkOut: 'Выезд',
+    guests: 'Гости',
+    name: 'Полное имя',
+    emailAddress: 'Электронная почта',
+    phone: 'Телефон / WhatsApp',
+    message: 'Сообщение (необязательно)',
+    messagePlaceholder: 'Расскажите всё важное о вашем проживании.',
+    sendRequest: 'Отправить запрос на бронирование',
+    dateError: 'Выберите дату выезда после даты заезда.',
+    requestSuccess: 'Спасибо — ваш запрос отправлен. Скоро мы с вами свяжемся.',
+    whatsapp: 'Забронировать в WhatsApp',
+    airbnb: 'Забронировать на Airbnb',
+    booking: 'Забронировать на Booking.com',
+    email: 'Написать нам',
+    outdoors: 'Территория',
+    location: 'Расположение'
+  }
+};
+
+function setLanguage(language) {
+  const dictionary = translations[language] || translations.en;
+  document.documentElement.lang = language;
+  document.title = dictionary.pageTitle;
+  document.querySelectorAll('[data-i18n]').forEach((element) => {
+    element.textContent = dictionary[element.dataset.i18n];
+  });
+  document.querySelectorAll('[data-i18n-placeholder]').forEach((element) => {
+    element.placeholder = dictionary[element.dataset.i18nPlaceholder];
+  });
+  document.querySelectorAll('[data-language]').forEach((button) => {
+    const isActive = button.dataset.language === language;
+    button.classList.toggle('active', isActive);
+    button.setAttribute('aria-pressed', isActive);
+  });
+}
+
+document.querySelectorAll('[data-language]').forEach((button) => {
+  button.addEventListener('click', () => setLanguage(button.dataset.language));
+});
+
+setLanguage('es');
+
+const checkIn = document.getElementById('checkIn');
+const checkOut = document.getElementById('checkOut');
+const bookingForm = document.getElementById('bookingForm');
+const formStatus = document.getElementById('formStatus');
+const today = new Date().toISOString().split('T')[0];
+
+if (new URLSearchParams(window.location.search).get('booking-request') === 'success') {
+  formStatus.style.color = '#216a5c';
+  formStatus.textContent = (translations[document.documentElement.lang] || translations.en).requestSuccess;
+}
+
+checkIn.min = today;
+checkOut.min = today;
+
+checkIn.addEventListener('change', () => {
+  checkOut.min = checkIn.value || today;
+  if (checkOut.value && checkOut.value <= checkIn.value) checkOut.value = '';
+});
+
+bookingForm.addEventListener('submit', (event) => {
+  formStatus.textContent = '';
+  if (!checkIn.value || !checkOut.value || checkOut.value <= checkIn.value) {
+    event.preventDefault();
+    const language = document.documentElement.lang;
+    formStatus.textContent = (translations[language] || translations.en).dateError;
+    checkOut.focus();
+  }
+});
+</script>
+
+</body>
+</html>
